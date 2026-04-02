@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Primary palette — #4A90D9 base */
+  --color-primary-50: #eef5fb;
+  --color-primary-100: #d6e7f5;
+  --color-primary-200: #b3d1ed;
+  --color-primary-300: #84b5e1;
+  --color-primary-400: #5fa0d9;
+  --color-primary-500: #4A90D9;
+  --color-primary-600: #3a7ac4;
+  --color-primary-700: #2e64a8;
+  --color-primary-800: #264f88;
+  --color-primary-900: #1f3f6e;
+
+  /* Accent palette — #4ECDC4 teal */
+  --color-accent-50: #edfbf9;
+  --color-accent-100: #d2f5f1;
+  --color-accent-200: #a8ebe4;
+  --color-accent-300: #74ddd3;
+  --color-accent-400: #4ECDC4;
+  --color-accent-500: #38b5ad;
+  --color-accent-600: #2d938d;
+  --color-accent-700: #277572;
+  --color-accent-800: #235d5c;
+  --color-accent-900: #1f4c4b;
+
+  /* Slate neutrals — Stripe dark navy anchor */
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0a2540;
+  --color-neutral-950: #020617;
+
+  /* Typography */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Aurora animation */
+@keyframes aurora {
+  0%   { transform: translateX(0)    translateY(0)   rotate(0deg); }
+  50%  { transform: translateX(20px) translateY(-10px) rotate(2deg); }
+  100% { transform: translateX(0)    translateY(0)   rotate(0deg); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
 }
 
+/* Base body styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-white text-neutral-800 antialiased;
+}
+
+/* Glass effect utility */
+.glass {
+  @apply bg-white/70 backdrop-blur-xl border border-neutral-200/50;
+}
+
+/* Logo marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.logo-marquee {
+  animation: marquee 30s linear infinite;
+}
+.logo-marquee:hover {
+  animation-play-state: paused;
 }

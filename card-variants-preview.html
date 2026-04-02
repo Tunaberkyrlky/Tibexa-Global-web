@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tibexa — Kart Varyantları</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f4f4f0;
+    color: #1a1a2e;
+  }
+
+  /* ── Shared label ── */
+  .variant-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #6b7280;
+    margin-bottom: 10px;
+  }
+
+  /* ══════════════════════════════════════════
+     VARYANT 1 — Stat-Card Minimal
+  ══════════════════════════════════════════ */
+  .v1-section {
+    background: #f8f8f6;
+    padding: 64px 0;
+  }
+  .v1-title {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #0f0f1a;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .v1-sub {
+    text-align: center;
+    color: #6b7280;
+    font-size: 15px;
+    margin-bottom: 48px;
+  }
+  .v1-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+    padding: 32px 28px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .v1-card:hover {
+    box-shadow: 0 12px 40px rgba(99,102,241,0.12);
+    transform: translateY(-3px);
+  }
+  .v1-kpi {
+    font-family: 'Fraunces', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #4f46e5;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 12px;
+  }
+  .v1-divider {
+    width: 32px;
+    height: 2px;
+    background: #e0e7ff;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+  .v1-icon-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .v1-icon {
+    width: 20px;
+    height: 20px;
+    color: #818cf8;
+    flex-shrink: 0;
+  }
+  .v1-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e1b4b;
+    line-height: 1.4;
+  }
+  .v1-card-desc {
+    font-size: 13px;
+    color: #9ca3af;
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  /* ══════════════════════════════════════════
+     VARYANT 2 — Dark Premium
+  ══════════════════════════════════════════ */
+  .v2-section {
+    background: #0d0d1a;
+    padding: 64px 0;
+  }
+  .v2-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #f0f0ff;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .v2-sub {
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 48px;
+  }
+  .v2-card {
+    background: linear-gradient(135deg, #13132a 0%, #1a1a35 100%);
+    border-radius: 14px;
+    border: 1px solid rgba(99,102,241,0.2);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .v2-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(129,140,248,0.5), transparent);
+  }
+  .v2-card:hover {
+    border-color: rgba(99,102,241,0.5);
+    box-shadow: 0 0 32px rgba(99,102,241,0.15);
+  }
+  .v2-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .v2-icon-wrap {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(99,102,241,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .v2-icon {
+    width: 18px;
+    height: 18px;
+    color: #818cf8;
+  }
+  .v2-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: #a5b4fc;
+    background: rgba(99,102,241,0.15);
+    border: 1px solid rgba(99,102,241,0.3);
+    border-radius: 999px;
+    padding: 4px 10px;
+    letter-spacing: 0.04em;
+  }
+  .v2-card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #e0e7ff;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .v2-card-desc {
+    font-size: 13px;
+    color: #4b5563;
+    line-height: 1.65;
+  }
+  .v2-glow {
+    position: absolute;
+    bottom: -30px;
+    right: -20px;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ══════════════════════════════════════════
+     VARYANT 3 — Accent Border Editorial
+  ══════════════════════════════════════════ */
+  .v3-section {
+    background: #fafaf8;
+    padding: 64px 0;
+  }
+  .v3-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #111827;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .v3-sub {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 14px;
+    margin-bottom: 48px;
+  }
+  .v3-card {
+    background: #fff;
+    border-radius: 2px;
+    border-left: 3px solid #4f46e5;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    transition: border-left-color 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .v3-card:hover {
+    border-left-color: #818cf8;
+    box-shadow: 0 4px 20px rgba(79,70,229,0.1);
+  }
+  .v3-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .v3-icon {
+    width: 18px;
+    height: 18px;
+    color: #4f46e5;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .v3-kpi {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: #4f46e5;
+    background: #eef2ff;
+    border-radius: 4px;
+    padding: 3px 8px;
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+  }
+  .v3-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+  .v3-card-desc {
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.65;
+    border-top: 1px solid #f3f4f6;
+    padding-top: 12px;
+    margin-top: auto;
+  }
+
+  /* ══════════════════════════════════════════
+     VARYANT 4 — Numbered Pipeline Flow
+  ══════════════════════════════════════════ */
+  .v4-section {
+    background: #fff;
+    padding: 64px 0;
+  }
+  .v4-title {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #0f0f1a;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .v4-sub {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 14px;
+    margin-bottom: 52px;
+  }
+  .v4-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .v4-connector {
+    position: absolute;
+    top: 36px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: repeating-linear-gradient(
+      90deg,
+      #c7d2fe 0,
+      #c7d2fe 6px,
+      transparent 6px,
+      transparent 14px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+  .v4-card {
+    background: #fff;
+    padding: 0 16px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    z-index: 1;
+  }
+  .v4-step-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .v4-step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #4f46e5;
+    color: #fff;
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+  }
+  .v4-step-kpi {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: #6366f1;
+    background: #eef2ff;
+    border-radius: 999px;
+    padding: 3px 9px;
+    letter-spacing: 0.04em;
+  }
+  .v4-icon-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .v4-icon {
+    width: 16px;
+    height: 16px;
+    color: #818cf8;
+  }
+  .v4-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e1b4b;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+  .v4-card-desc {
+    font-size: 12.5px;
+    color: #9ca3af;
+    line-height: 1.65;
+  }
+  .v4-card + .v4-card {
+    border-left: 1px solid #f3f4f6;
+  }
+
+  /* ── Page chrome ── */
+  .page-header {
+    padding: 48px 0 32px;
+    text-align: center;
+  }
+  .page-header h1 {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #9ca3af;
+  }
+  .page-header p {
+    font-size: 14px;
+    color: #6b7280;
+    margin-top: 6px;
+  }
+  .variant-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .variant-meta {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 24px 12px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .variant-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9ca3af;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 3px 8px;
+  }
+  .variant-desc {
+    font-size: 13px;
+    color: #6b7280;
+  }
+  .spacer { height: 2px; background: #e5e7eb; margin: 48px 0 0; }
+  .last-spacer { height: 48px; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Tibexa Global — Kart Tasarım Varyantları</h1>
+  <p>4 farklı kart tasarımından birini seçin</p>
+</div>
+
+<!-- ══════════════════ VARYANT 1 ══════════════════ -->
+<div class="variant-meta">
+  <span class="variant-name">Varyant 1</span>
+  <span class="variant-desc">Stat-Card Minimal — KPI öne çıkar, rakam sizi karşılar</span>
+</div>
+<div class="v1-section">
+  <div class="variant-wrapper">
+    <div class="v1-title">İhracat Verimlilik Hattı</div>
+    <div class="v1-sub">Tesadüfe bırakmadan, veriye dayalı sonuçlar.</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
+
+      <div class="v1-card">
+        <div class="v1-kpi">%85</div>
+        <div class="v1-divider"></div>
+        <div class="v1-icon-wrap">
+          <svg class="v1-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
+          </svg>
+          <span class="v1-card-title">Rakip Odaklı Pazar İstihbaratı</span>
+        </div>
+        <div class="v1-card-desc">Rakiplerin mevcut alıcılarını ve HS kodu verilerini analiz ederek nokta atışı fırsatlar üretir.</div>
+      </div>
+
+      <div class="v1-card">
+        <div class="v1-kpi">5+</div>
+        <div class="v1-divider"></div>
+        <div class="v1-icon-wrap">
+          <svg class="v1-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/>
+          </svg>
+          <span class="v1-card-title">Aylık 5+ Onaylı Randevu Garantisi</span>
+        </div>
+        <div class="v1-card-desc">Sadece lead değil, masaya oturmaya hazır doğrulanmış görüşmeler sağlar.</div>
+      </div>
+
+      <div class="v1-card">
+        <div class="v1-kpi">%60</div>
+        <div class="v1-divider"></div>
+        <div class="v1-icon-wrap">
+          <svg class="v1-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/>
+          </svg>
+          <span class="v1-card-title">Kapatmaya Hazır Alıcı Profilleri</span>
+        </div>
+        <div class="v1-card-desc">Satış ekibi veri temizlemekle değil, yalnızca Tibexa tarafından analiz edilmiş hazır alıcılarla ilgilenir.</div>
+      </div>
+
+      <div class="v1-card">
+        <div class="v1-kpi">3X</div>
+        <div class="v1-divider"></div>
+        <div class="v1-icon-wrap">
+          <svg class="v1-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+          </svg>
+          <span class="v1-card-title">90 Günde Ölçülebilir Büyüme</span>
+        </div>
+        <div class="v1-card-desc">Tesadüflere değil, veriye dayalı büyüme hattı ile somut ihracat artışı sağlar.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ VARYANT 2 ══════════════════ -->
+<div class="spacer"></div>
+<div class="variant-meta">
+  <span class="variant-name">Varyant 2</span>
+  <span class="variant-desc">Dark Premium — Kontrastlı, güçlü, veri odaklı his</span>
+</div>
+<div class="v2-section">
+  <div class="variant-wrapper">
+    <div class="v2-title">İhracat Verimlilik Hattı</div>
+    <div class="v2-sub">Tesadüfe bırakmadan, veriye dayalı sonuçlar.</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+
+      <div class="v2-card">
+        <div class="v2-glow"></div>
+        <div class="v2-top">
+          <div class="v2-icon-wrap">
+            <svg class="v2-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
+            </svg>
+          </div>
+          <span class="v2-badge">%85 Doğruluk</span>
+        </div>
+        <div class="v2-card-title">Rakip Odaklı Pazar İstihbaratı</div>
+        <div class="v2-card-desc">Rakiplerin mevcut alıcılarını ve HS kodu verilerini analiz ederek nokta atışı fırsatlar üretir.</div>
+      </div>
+
+      <div class="v2-card">
+        <div class="v2-glow"></div>
+        <div class="v2-top">
+          <div class="v2-icon-wrap">
+            <svg class="v2-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/>
+            </svg>
+          </div>
+          <span class="v2-badge">5+ Randevu/Ay</span>
+        </div>
+        <div class="v2-card-title">Aylık 5+ Onaylı Randevu Garantisi</div>
+        <div class="v2-card-desc">Sadece lead değil, masaya oturmaya hazır doğrulanmış görüşmeler sağlar.</div>
+      </div>
+
+      <div class="v2-card">
+        <div class="v2-glow"></div>
+        <div class="v2-top">
+          <div class="v2-icon-wrap">
+            <svg class="v2-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/>
+            </svg>
+          </div>
+          <span class="v2-badge">%60 Zaman Tasarrufu</span>
+        </div>
+        <div class="v2-card-title">Kapatmaya Hazır Alıcı Profilleri</div>
+        <div class="v2-card-desc">Satış ekibi veri temizlemekle değil, yalnızca Tibexa tarafından analiz edilmiş hazır alıcılarla ilgilenir.</div>
+      </div>
+
+      <div class="v2-card">
+        <div class="v2-glow"></div>
+        <div class="v2-top">
+          <div class="v2-icon-wrap">
+            <svg class="v2-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+            </svg>
+          </div>
+          <span class="v2-badge">3X Daha Fazla Görüşme</span>
+        </div>
+        <div class="v2-card-title">90 Günde Ölçülebilir Büyüme</div>
+        <div class="v2-card-desc">Tesadüflere değil, veriye dayalı büyüme hattı ile somut ihracat artışı sağlar.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ VARYANT 3 ══════════════════ -->
+<div class="spacer"></div>
+<div class="variant-meta">
+  <span class="variant-name">Varyant 3</span>
+  <span class="variant-desc">Accent Border Editorial — Sol çizgi, monospace KPI, temiz tipografi</span>
+</div>
+<div class="v3-section">
+  <div class="variant-wrapper">
+    <div class="v3-title">İhracat Verimlilik Hattı</div>
+    <div class="v3-sub">Tesadüfe bırakmadan, veriye dayalı sonuçlar.</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
+
+      <div class="v3-card">
+        <div class="v3-top">
+          <svg class="v3-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
+          </svg>
+          <span class="v3-kpi">%85 Doğruluk</span>
+        </div>
+        <div class="v3-card-title">Rakip Odaklı Pazar İstihbaratı</div>
+        <div class="v3-card-desc">Rakiplerin mevcut alıcılarını ve HS kodu verilerini analiz ederek nokta atışı fırsatlar üretir.</div>
+      </div>
+
+      <div class="v3-card">
+        <div class="v3-top">
+          <svg class="v3-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/>
+          </svg>
+          <span class="v3-kpi">5+ Randevu/Ay</span>
+        </div>
+        <div class="v3-card-title">Aylık 5+ Onaylı Randevu Garantisi</div>
+        <div class="v3-card-desc">Sadece lead değil, masaya oturmaya hazır doğrulanmış görüşmeler sağlar.</div>
+      </div>
+
+      <div class="v3-card">
+        <div class="v3-top">
+          <svg class="v3-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/>
+          </svg>
+          <span class="v3-kpi">%60 Zaman Tasarrufu</span>
+        </div>
+        <div class="v3-card-title">Kapatmaya Hazır Alıcı Profilleri</div>
+        <div class="v3-card-desc">Satış ekibi veri temizlemekle değil, yalnızca Tibexa tarafından analiz edilmiş hazır alıcılarla ilgilenir.</div>
+      </div>
+
+      <div class="v3-card">
+        <div class="v3-top">
+          <svg class="v3-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+          </svg>
+          <span class="v3-kpi">3X Daha Fazla Görüşme</span>
+        </div>
+        <div class="v3-card-title">90 Günde Ölçülebilir Büyüme</div>
+        <div class="v3-card-desc">Tesadüflere değil, veriye dayalı büyüme hattı ile somut ihracat artışı sağlar.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ VARYANT 4 ══════════════════ -->
+<div class="spacer"></div>
+<div class="variant-meta">
+  <span class="variant-name">Varyant 4</span>
+  <span class="variant-desc">Numbered Pipeline — 1→2→3→4 akışı, süreç hissi verir</span>
+</div>
+<div class="v4-section">
+  <div class="variant-wrapper">
+    <div class="v4-title">İhracat Verimlilik Hattı</div>
+    <div class="v4-sub">Tesadüfe bırakmadan, veriye dayalı sonuçlar.</div>
+    <div class="v4-grid">
+      <div class="v4-connector"></div>
+
+      <div class="v4-card">
+        <div class="v4-step-wrap">
+          <div class="v4-step-num">01</div>
+          <span class="v4-step-kpi">%85 Doğruluk</span>
+        </div>
+        <div class="v4-icon-row">
+          <svg class="v4-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
+          </svg>
+        </div>
+        <div class="v4-card-title">Rakip Odaklı Pazar İstihbaratı</div>
+        <div class="v4-card-desc">Rakiplerin mevcut alıcılarını ve HS kodu verilerini analiz ederek nokta atışı fırsatlar üretir.</div>
+      </div>
+
+      <div class="v4-card">
+        <div class="v4-step-wrap">
+          <div class="v4-step-num">02</div>
+          <span class="v4-step-kpi">5+ Randevu/Ay</span>
+        </div>
+        <div class="v4-icon-row">
+          <svg class="v4-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/>
+          </svg>
+        </div>
+        <div class="v4-card-title">Aylık 5+ Onaylı Randevu Garantisi</div>
+        <div class="v4-card-desc">Sadece lead değil, masaya oturmaya hazır doğrulanmış görüşmeler sağlar.</div>
+      </div>
+
+      <div class="v4-card">
+        <div class="v4-step-wrap">
+          <div class="v4-step-num">03</div>
+          <span class="v4-step-kpi">%60 Zaman Tasarrufu</span>
+        </div>
+        <div class="v4-icon-row">
+          <svg class="v4-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/>
+          </svg>
+        </div>
+        <div class="v4-card-title">Kapatmaya Hazır Alıcı Profilleri</div>
+        <div class="v4-card-desc">Satış ekibi veri temizlemekle değil, yalnızca Tibexa tarafından analiz edilmiş hazır alıcılarla ilgilenir.</div>
+      </div>
+
+      <div class="v4-card">
+        <div class="v4-step-wrap">
+          <div class="v4-step-num">04</div>
+          <span class="v4-step-kpi">3X Daha Fazla Görüşme</span>
+        </div>
+        <div class="v4-icon-row">
+          <svg class="v4-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+          </svg>
+        </div>
+        <div class="v4-card-title">90 Günde Ölçülebilir Büyüme</div>
+        <div class="v4-card-desc">Tesadüflere değil, veriye dayalı büyüme hattı ile somut ihracat artışı sağlar.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="last-spacer"></div>
+</body>
+</html>

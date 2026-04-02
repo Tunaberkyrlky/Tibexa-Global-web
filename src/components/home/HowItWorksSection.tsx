@@ -28,7 +28,7 @@ function StepCard({ step, index, isVisible, t }: { step: Step; index: number; is
   return (
     <div
       className={[
-        "relative flex h-full flex-col rounded-2xl p-6 lg:p-7",
+        "relative flex h-full flex-col rounded-2xl p-6 lg:p-8",
         step.isHighlighted
           ? "bg-neutral-800 shadow-[0_0_48px_-8px_rgba(78,205,196,0.18)] ring-1 ring-accent-400/20"
           : "bg-neutral-800",
@@ -51,7 +51,7 @@ function StepCard({ step, index, isVisible, t }: { step: Step; index: number; is
 
       <div
         className={[
-          "mt-4 flex h-12 w-12 items-center justify-center rounded-xl lg:mt-5 lg:h-14 lg:w-14",
+          "mt-4 flex h-12 w-12 items-center justify-center rounded-xl lg:mt-5 lg:h-16 lg:w-16",
           step.isHighlighted ? "bg-accent-400/10" : "bg-neutral-700/60",
         ].join(" ")}
       >
@@ -63,7 +63,7 @@ function StepCard({ step, index, isVisible, t }: { step: Step; index: number; is
         />
       </div>
 
-      <h3 className="mt-4 text-base font-bold leading-snug text-white lg:mt-6 lg:text-lg">
+      <h3 className="mt-4 text-base font-bold leading-snug text-white lg:mt-6 lg:text-xl">
         {t(step.titleKey)}
       </h3>
 
@@ -76,7 +76,7 @@ function StepCard({ step, index, isVisible, t }: { step: Step; index: number; is
         {t(step.outputKey)}
       </p>
 
-      <p className="mt-3 flex-1 text-sm leading-relaxed text-neutral-400 lg:mt-4">
+      <p className="mt-3 flex-1 text-sm leading-relaxed text-neutral-400 lg:mt-4 lg:text-base">
         {t(step.descKey)}
       </p>
     </div>

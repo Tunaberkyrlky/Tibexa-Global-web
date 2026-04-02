@@ -31,7 +31,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex lg:items-center lg:gap-1">
+          <nav className="ml-auto hidden lg:flex lg:items-center lg:gap-1">
             {navItems.map((item) => {
               const isActive =
                 pathname === item.href ||

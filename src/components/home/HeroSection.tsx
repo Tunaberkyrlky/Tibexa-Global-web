@@ -634,8 +634,8 @@ export function HeroSection() {
         <div className="absolute inset-x-0 top-0 h-[60%] bg-gradient-to-br from-primary-50/40 via-transparent to-accent-50/30" />
       </div>
 
-      <Container className="relative">
-        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
+      <Container className="relative !max-w-[1400px] lg:!px-24">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-6">
           {/* ════ LEFT: Copy ════ */}
           <AnimatedSection className="text-left" blur>
             {/* Badge */}
@@ -644,7 +644,7 @@ export function HeroSection() {
             </span>
 
             {/* Headline — 3 controlled lines, no wrap */}
-            <h1 className="mt-7 font-extrabold tracking-tight text-neutral-900 text-[1.9rem] leading-[1.2] sm:text-[2.4rem] lg:text-[2.9rem]">
+            <h1 className="mt-7 font-extrabold tracking-tight text-neutral-900 text-[1.9rem] leading-[1.2] sm:text-[2.4rem] lg:text-[3.2rem]">
               <span className="block whitespace-nowrap">
                 {locale === "tr" ? "Tibexa ile" : "With Tibexa,"}
               </span>
@@ -701,7 +701,7 @@ export function HeroSection() {
               <div className="relative flex flex-col gap-5">
                 {/* ── Main Card: fixed aspect, content fills ── */}
                 <div
-                  className="flex h-[320px] flex-col rounded-3xl border border-white/20 bg-white/40 p-6 shadow-2xl backdrop-blur-xl"
+                  className="flex h-[370px] flex-col rounded-3xl border border-white/20 bg-white/40 p-6 shadow-2xl backdrop-blur-xl"
                 >
                   <AnimatePresence mode="wait">
                     <motion.div

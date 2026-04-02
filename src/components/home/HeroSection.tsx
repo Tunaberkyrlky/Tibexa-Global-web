@@ -650,7 +650,7 @@ export function HeroSection() {
               </span>
               <span className="block whitespace-nowrap">
                 {locale === "tr"
-                  ? "küresel ölçekleyin."
+                  ? "küresel satışlarınızı"
                   : "scale your global sales —"}
               </span>
               {/* Dynamic line: overflow-hidden clips the y-slide, whitespace-nowrap stops wrapping */}
